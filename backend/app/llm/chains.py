@@ -56,7 +56,7 @@ def _messages(task: str, material: str) -> list[tuple[str, str]]:
 
 def _structured(llm, schema, task: str, material: str):
     """Ask for a structured answer. One retry if the model's output does not fit the schema."""
-    runnable = llm.with_structured_output(schema)
+    runnable = llm.with_structured_output(schema, method="json_schema")
     messages = _messages(task, material)
     last_error: Exception | None = None
     for _attempt in range(2):
