@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body { @apply bg-canvas text-slate-200 antialiased; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: #2a3340; border-radius: 6px; }
+}
+
+/* Styles for rendered Markdown (reports and generated README files) */
+@layer components {
+  .md h1 { @apply text-xl font-semibold mt-1 mb-3; }
+  .md h2 { @apply text-lg font-semibold mt-5 mb-2 pb-1 border-b border-line; }
+  .md h3 { @apply text-base font-semibold mt-4 mb-1; }
+  .md h4, .md h5, .md h6 { @apply font-semibold mt-3 mb-1; }
+  .md p { @apply my-2 leading-relaxed text-slate-300; }
+  .md ul, .md ol { @apply my-2 pl-5 text-slate-300; }
+  .md ul { list-style: disc; }
+  .md ol { list-style: decimal; }
+  .md li { @apply my-0.5; }
+  .md a { @apply text-acc underline; }
+  .md code { @apply font-mono text-[0.85em] bg-canvas border border-line rounded px-1 py-0.5; }
+  .md pre { @apply my-3 p-3 bg-canvas border border-line rounded-lg overflow-x-auto text-sm; }
+  .md pre code { @apply bg-transparent border-0 p-0; }
+  .md blockquote { @apply my-2 pl-3 border-l-4 border-line text-mute; }
+  .md table { @apply my-3 w-full text-sm border-collapse; }
+  .md th, .md td { @apply border border-line px-2 py-1 text-left; }
+  .md th { @apply bg-panel2; }
+  .md hr { @apply my-4 border-line; }
+}
